@@ -48,7 +48,7 @@
 
         <!-- Title bar -->
         <Grid Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="2"
-              ColumnDefinitions="Auto,*,144"
+              ColumnDefinitions="Auto,*,Auto"
               Background="Transparent"
               WindowDecorationProperties.ElementRole="TitleBar">
             <StackPanel Grid.Column="0"
@@ -63,10 +63,14 @@
                     <PathIcon Classes="nav-icon"
                               Data="{StaticResource PaneIcon}" />
                 </Button>
-                <Image Width="16" Height="16"
-                       Source="/Assets/avalonia-logo.ico" />
-                <TextBlock Classes="title-bar-title"
-                           Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8"
+                            IsVisible="{Binding IsExtendedIntoWindowDecorations, RelativeSource={RelativeSource AncestorType=Window}}">
+                    <Image Width="16" Height="16"
+                           Source="/Assets/avalonia-logo.ico" />
+                    <TextBlock Classes="title-bar-title"
+                               Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
+                </StackPanel>
             </StackPanel>
             <AutoCompleteBox Grid.Column="1"
                              Width="400"
@@ -85,6 +89,9 @@
                               Data="{StaticResource SearchIcon}" />
                 </AutoCompleteBox.InnerLeftContent>
             </AutoCompleteBox>
+            <Panel Grid.Column="2"
+                   Width="144"
+                   IsVisible="{Binding IsExtendedIntoWindowDecorations, RelativeSource={RelativeSource AncestorType=Window}}" />
         </Grid>
 
         <!-- Side bar -->

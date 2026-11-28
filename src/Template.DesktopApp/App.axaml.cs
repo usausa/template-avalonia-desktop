@@ -95,11 +95,15 @@ public partial class App : Application
             RestoreWindowPlacement(window, store.Value);
             window.Closing += (_, _) => SaveWindowPlacement(window, store.Value);
 
+            // Stop request
+            var stopping = host.Services.GetRequiredService<IHostApplicationLifetime>().ApplicationStopping.Register(() => Dispatcher.UIThread.Post(window.Close));
+
             desktop.ShutdownMode = ShutdownMode.OnExplicitShutdown;
             window.Closed += async (_, _) =>
             {
                 try
                 {
+                    await stopping.DisposeAsync();
                     await store.SaveAsync();
                     await host.ExitApplicationAsync();
                 }
