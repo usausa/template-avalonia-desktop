@@ -4,6 +4,7 @@ public enum ViewId
 {
     Home,
     TaskList,
+    TaskBoard,
     TaskNew,
     Dialogs,
     Navigation,

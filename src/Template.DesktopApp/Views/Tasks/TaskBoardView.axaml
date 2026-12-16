@@ -1,0 +1,163 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:s="http://smart/avalonia"
+             xmlns:models="using:Template.DesktopApp.Models"
+             xmlns:module="clr-namespace:Template.DesktopApp.Views.Tasks"
+             mc:Ignorable="d"
+             x:Class="Template.DesktopApp.Views.Tasks.TaskBoardView"
+             x:DataType="module:TaskBoardViewModel"
+             s:DataContextResolver.Type="module:TaskBoardViewModel"
+             d:DesignWidth="1040" d:DesignHeight="756">
+
+    <UserControl.Resources>
+        <module:TaskBoardDropHandler x:Key="TaskBoardDropHandler" />
+    </UserControl.Resources>
+
+    <UserControl.Styles>
+        <Style Selector="UniformGrid.lanes">
+            <Setter Property="Columns" Value="4" />
+        </Style>
+        <Style Selector="Border.lane">
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        </Style>
+        <Style Selector="Border.lane.drop">
+            <Setter Property="Background" Value="{DynamicResource SubtleFillColorSecondaryBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentFillColorDefaultBrush}" />
+        </Style>
+        <Style Selector="Border.task-card">
+            <Setter Property="Padding" Value="12" />
+            <Setter Property="Background" Value="{DynamicResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Border.task-card:pointerover">
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeColorSecondaryBrush}" />
+        </Style>
+        <ContainerQuery Name="Page"
+                        Query="max-width:720">
+            <Style Selector="UniformGrid.lanes">
+                <Setter Property="Columns" Value="2" />
+            </Style>
+        </ContainerQuery>
+    </UserControl.Styles>
+
+    <!-- Content -->
+    <Grid RowDefinitions="Auto,*"
+          Margin="24"
+          RowSpacing="16"
+          Container.Name="Page" Container.Sizing="Width">
+
+        <!-- Header -->
+        <Grid Grid.Row="0"
+              ColumnDefinitions="*,Auto">
+            <StackPanel Grid.Column="0"
+                        Classes="page-header">
+                <TextBlock Classes="caption"
+                           Text="Tasks" />
+                <TextBlock Classes="page-title"
+                           Text="Board" />
+                <TextBlock Classes="page-description"
+                           Text="Drag a card to another column to change its status." />
+            </StackPanel>
+            <!-- ReSharper disable once Xaml.StyleClassNotFound -->
+            <Button Grid.Column="1"
+                    Classes="accent"
+                    VerticalAlignment="Center"
+                    Command="{Binding NewCommand}">
+                <StackPanel Orientation="Horizontal"
+                            Spacing="8">
+                    <PathIcon Classes="button-icon"
+                              Data="{StaticResource AddIcon}" />
+                    <TextBlock Text="New task" />
+                </StackPanel>
+            </Button>
+        </Grid>
+
+        <!-- Lanes -->
+        <ItemsControl Grid.Row="1"
+                      ItemsSource="{Binding Lanes}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Classes="lanes"
+                                 RowSpacing="16" ColumnSpacing="16" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="module:TaskLane">
+                    <Border Classes="lane"
+                            DragDrop.AllowDrop="True">
+                        <Interaction.Behaviors>
+                            <ContextDropBehavior Context="{Binding}"
+                                                 Handler="{StaticResource TaskBoardDropHandler}" />
+                        </Interaction.Behaviors>
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top"
+                                        Orientation="Horizontal"
+                                        Margin="0,0,0,12"
+                                        Spacing="8">
+                                <TextBlock Classes="section-title"
+                                           VerticalAlignment="Center"
+                                           Text="{Binding Title}" />
+                                <Border Classes="badge">
+                                    <TextBlock Text="{Binding Items.Count}" />
+                                </Border>
+                            </StackPanel>
+                            <ScrollViewer>
+                                <ItemsControl ItemsSource="{Binding Items}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Spacing="8" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate x:DataType="models:TaskItem">
+                                            <Border Classes="task-card"
+                                                    AutomationProperties.Name="{Binding Name}">
+                                                <Interaction.Behaviors>
+                                                    <ContextDragBehavior Context="{Binding}" />
+                                                </Interaction.Behaviors>
+                                                <StackPanel Spacing="8">
+                                                    <TextBlock TextWrapping="Wrap"
+                                                               Text="{Binding Name}"
+                                                               FontWeight="SemiBold" />
+                                                    <Grid ColumnDefinitions="Auto,*,Auto"
+                                                          ColumnSpacing="8">
+                                                        <Border Grid.Column="0"
+                                                                Classes="avatar"
+                                                                Background="{Binding Assignee.Color}">
+                                                            <TextBlock Text="{Binding Assignee.Name, Converter={StaticResource InitialConverter}}" />
+                                                        </Border>
+                                                        <TextBlock Grid.Column="1"
+                                                                   VerticalAlignment="Center"
+                                                                   TextTrimming="CharacterEllipsis"
+                                                                   Text="{Binding Assignee.Name}" />
+                                                        <TextBlock Grid.Column="2"
+                                                                   Classes="caption"
+                                                                   VerticalAlignment="Center"
+                                                                   Text="{Binding DueDate, StringFormat='{}{0:MM/dd}'}" />
+                                                    </Grid>
+                                                    <ProgressBar MinWidth="0"
+                                                                 Value="{Binding Progress}"
+                                                                 Minimum="0" Maximum="100" />
+                                                </StackPanel>
+                                            </Border>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </ScrollViewer>
+                        </DockPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+    </Grid>
+
+</UserControl>

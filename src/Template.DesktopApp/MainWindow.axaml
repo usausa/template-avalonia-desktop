@@ -10,12 +10,18 @@
         x:Class="Template.DesktopApp.MainWindow"
         x:DataType="application:MainWindowViewModel"
         s:DataContextResolver.Type="application:MainWindowViewModel"
-        Width="1280" Height="800" MinWidth="960" MinHeight="600"
-        d:DesignWidth="1280" d:DesignHeight="800"
+        Width="1280" Height="960" MinWidth="960" MinHeight="600"
+        d:DesignWidth="1280" d:DesignHeight="960"
         CanResize="True"
         Title="Template.DesktopApp"
         Icon="/Assets/avalonia-logo.ico"
         ExtendClientAreaTitleBarHeightHint="44" ExtendClientAreaToDecorationsHint="True" WindowDrawnDecorations.TitleBarDecorations="MinimizeButton, MaximizeButton, CloseButton">
+
+    <Interaction.Behaviors>
+        <KeyGestureTrigger Gesture="Ctrl+K">
+            <FocusControlAction TargetControl="{Binding #SearchBox}" />
+        </KeyGestureTrigger>
+    </Interaction.Behaviors>
 
     <Window.DataTemplates>
         <TreeDataTemplate ItemsSource="{Binding Items}"
@@ -72,7 +78,8 @@
                                Text="{Binding Title, RelativeSource={RelativeSource AncestorType=Window}}" />
                 </StackPanel>
             </StackPanel>
-            <AutoCompleteBox Grid.Column="1"
+            <AutoCompleteBox x:Name="SearchBox"
+                             Grid.Column="1"
                              Width="400"
                              HorizontalAlignment="Center" VerticalAlignment="Center"
                              ItemsSource="{Binding Menu.AllItems}"
@@ -88,6 +95,11 @@
                               Foreground="{DynamicResource TextFillColorSecondaryBrush}"
                               Data="{StaticResource SearchIcon}" />
                 </AutoCompleteBox.InnerLeftContent>
+                <AutoCompleteBox.InnerRightContent>
+                    <Border Classes="key-hint">
+                        <TextBlock Text="Ctrl+K" />
+                    </Border>
+                </AutoCompleteBox.InnerRightContent>
             </AutoCompleteBox>
             <Panel Grid.Column="2"
                    Width="144"

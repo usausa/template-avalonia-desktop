@@ -7,6 +7,7 @@
     <converters:ResourceKeyConverter x:Key="ResourceKeyConverter" />
     <converters:InitialConverter x:Key="InitialConverter" />
     <converters:EnumToBoolConverter x:Key="EnumToBoolConverter" />
+    <converters:TableRowItemConverter x:Key="TableRowItemConverter" />
 
     <s:MapToTextConverter x:Key="TaskStateTextConverter">
         <s:MapToTextConverter.Entries>

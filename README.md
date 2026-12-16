@@ -7,9 +7,9 @@
 <p>
 <img width="32%" src="Document/Images/Home.png" />
 <img width="32%" src="Document/Images/Tasks.png" />
-<img width="32%" src="Document/Images/NewTask.png" />
+<img width="32%" src="Document/Images/Board.png" />
 
-<img width="32%" src="Document/Images/HomeNarrow.png" />
+<img width="32%" src="Document/Images/NewTask.png" />
 <img width="32%" src="Document/Images/TasksNarrow.png" />
 <img width="32%" src="Document/Images/TasksCompact.png" />
 
@@ -23,8 +23,8 @@
 | Category | Feature |
 | --- | --- |
 | Window | Fluent2 theme (Light / Dark / System) / Custom title bar / Window placement / Inter font / Fluent UI System Icons / Compiled bindings |
-| Shell | Side navigation (groups, collapsible pane) / Page search / Responsive layout (container queries) |
-| Example | Dashboard / Table with detail editing (TableView) / Form with validation |
+| Shell | Side navigation (groups, collapsible pane) / Page search (Ctrl+K) / Responsive layout (container queries) |
+| Example | Dashboard / Table with detail editing (TableView, status filter chips, drawer on narrow widths) / Kanban board (drag and drop) / Form with validation |
 | Basic | MVVM (source generator) / Navigation / Dialog (confirm, input, notice) / Setting / User setting (JSON) / Logging (Serilog) / DI (source generator) / Leak detection |
 | App | Generic Host / Unhandled exception handling / Startup log / DevTools (Debug) |
 

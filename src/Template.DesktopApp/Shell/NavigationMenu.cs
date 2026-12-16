@@ -12,6 +12,7 @@ public sealed class NavigationMenu
             "TasksIcon",
             [
                 new(ViewId.TaskList, "List", "ListIcon"),
+                new(ViewId.TaskBoard, "Board", "BoardIcon"),
                 new(ViewId.TaskNew, "New", "AddIcon")
             ])
         {

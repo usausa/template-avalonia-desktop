@@ -11,21 +11,65 @@
              s:DataContextResolver.Type="module:TaskListViewModel"
              d:DesignWidth="1040" d:DesignHeight="756">
 
+    <UserControl.KeyBindings>
+        <KeyBinding Command="{Binding CloseDetailCommand}"
+                    Gesture="Escape" />
+    </UserControl.KeyBindings>
+
     <UserControl.Styles>
         <Style Selector="Grid.body">
             <Setter Property="ColumnSpacing" Value="16" />
+        </Style>
+        <Style Selector="Border.list">
+            <Setter Property="Grid.ColumnSpan" Value="1" />
         </Style>
         <Style Selector="Border.detail">
             <Setter Property="Width" Value="320" />
             <Setter Property="VerticalAlignment" Value="Top" />
         </Style>
+        <Style Selector="Button.scrim">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Button.close">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
         <ContainerQuery Name="Page"
                         Query="max-width:900">
-            <Style Selector="Border.detail">
-                <Setter Property="IsVisible" Value="False" />
-            </Style>
             <Style Selector="Grid.body">
                 <Setter Property="ColumnSpacing" Value="0" />
+            </Style>
+            <Style Selector="Border.list">
+                <Setter Property="Grid.ColumnSpan" Value="2" />
+            </Style>
+            <Style Selector="Border.detail">
+                <Setter Property="Width" Value="360" />
+                <Setter Property="HorizontalAlignment" Value="Right" />
+                <Setter Property="VerticalAlignment" Value="Stretch" />
+                <Setter Property="Background" Value="{DynamicResource SolidBackgroundFillColorQuarternaryBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource SurfaceStrokeColorFlyoutBrush}" />
+                <Setter Property="BoxShadow" Value="0 8 32 0 #3D000000" />
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+            <Style Selector="Border.detail.open">
+                <Setter Property="IsVisible" Value="True" />
+                <Style.Animations>
+                    <Animation Duration="0:0:0.2" Easing="CubicEaseOut">
+                        <KeyFrame Cue="0%">
+                            <Setter Property="Opacity" Value="0" />
+                            <Setter Property="TranslateTransform.X" Value="48" />
+                        </KeyFrame>
+                        <KeyFrame Cue="100%">
+                            <Setter Property="Opacity" Value="1" />
+                            <Setter Property="TranslateTransform.X" Value="0" />
+                        </KeyFrame>
+                    </Animation>
+                </Style.Animations>
+            </Style>
+            <Style Selector="Button.scrim.open">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="Button.close">
+                <Setter Property="IsVisible" Value="True" />
             </Style>
         </ContainerQuery>
     </UserControl.Styles>
@@ -73,13 +117,15 @@
 
             <!-- List -->
             <Border Grid.Column="0"
-                    Classes="card"
+                    Classes="card list"
                     Padding="0">
                 <DockPanel>
                     <Grid DockPanel.Dock="Top"
-                          ColumnDefinitions="240,*,Auto,16,Auto"
-                          Margin="16,12">
-                        <TextBox Grid.Column="0"
+                          RowDefinitions="Auto,Auto"
+                          ColumnDefinitions="240,*,Auto"
+                          Margin="16,12"
+                          RowSpacing="12">
+                        <TextBox Grid.Row="0" Grid.Column="0"
                                  Text="{Binding FilterText}"
                                  PlaceholderText="Filter tasks">
                             <TextBox.InnerLeftContent>
@@ -89,10 +135,7 @@
                                           Data="{StaticResource SearchIcon}" />
                             </TextBox.InnerLeftContent>
                         </TextBox>
-                        <CheckBox Grid.Column="2"
-                                  IsChecked="{Binding ShowCompleted}"
-                                  Content="Show completed" />
-                        <ComboBox Grid.Column="4"
+                        <ComboBox Grid.Row="0" Grid.Column="2"
                                   Width="180"
                                   ItemsSource="{s:EnumValues {x:Type models:TaskSort}}"
                                   SelectedItem="{Binding Sort}">
@@ -102,10 +145,42 @@
                                 </DataTemplate>
                             </ComboBox.ItemTemplate>
                         </ComboBox>
+                        <ListBox Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3"
+                                 Classes="chips"
+                                 ItemsSource="{Binding StateFilters}"
+                                 SelectedItem="{Binding StateFilter}">
+                            <ListBox.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="8" />
+                                </ItemsPanelTemplate>
+                            </ListBox.ItemsPanel>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate x:DataType="module:TaskStateFilter">
+                                    <StackPanel Orientation="Horizontal"
+                                                Spacing="6">
+                                        <TextBlock Text="{Binding Title}" />
+                                        <TextBlock Classes="chip-count"
+                                                   Text="{Binding Count}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
                     </Grid>
                     <TableView ItemsSource="{Binding Tasks}"
                                SelectedItem="{Binding SelectedTask}"
                                CanUserResizeColumns="True">
+                        <Interaction.Behaviors>
+                            <EventTriggerBehavior EventName="Tapped">
+                                <InvokeCommandAction Command="{Binding OpenDetailCommand}"
+                                                     InputConverter="{StaticResource TableRowItemConverter}" />
+                            </EventTriggerBehavior>
+                        </Interaction.Behaviors>
+                        <TableView.KeyBindings>
+                            <KeyBinding Command="{Binding OpenDetailCommand}"
+                                        CommandParameter="{Binding SelectedTask}"
+                                        Gesture="Enter" />
+                        </TableView.KeyBindings>
                         <TableView.Columns>
                             <TableViewColumn Width="44"
                                              Header="">
@@ -172,17 +247,41 @@
                 </DockPanel>
             </Border>
 
+            <!-- Scrim -->
+            <Button Grid.Column="0" Grid.ColumnSpan="2"
+                    Classes="scrim"
+                    Classes.open="{Binding IsDetailOpen}"
+                    Command="{Binding CloseDetailCommand}"
+                    AutomationProperties.Name="Close details"
+                    Theme="{StaticResource ScrimButton}" />
+
             <!-- Detail -->
             <Border Grid.Column="1"
-                    Classes="card detail">
+                    Classes="card detail"
+                    Classes.open="{Binding IsDetailOpen}">
+                <Border.RenderTransform>
+                    <TranslateTransform />
+                </Border.RenderTransform>
                 <Panel>
                     <TextBlock Classes="caption"
                                IsVisible="{Binding SelectedTask, Converter={x:Static ObjectConverters.IsNull}}"
                                Text="Select a task to edit it." />
                     <StackPanel Spacing="12"
                                 IsVisible="{Binding SelectedTask, Converter={x:Static ObjectConverters.IsNotNull}}">
-                        <TextBlock Classes="section-title"
-                                   Text="Task details" />
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock Grid.Column="0"
+                                       Classes="section-title"
+                                       VerticalAlignment="Center"
+                                       Text="Task details" />
+                            <Button Grid.Column="1"
+                                    Classes="close"
+                                    Command="{Binding CloseDetailCommand}"
+                                    AutomationProperties.Name="Close"
+                                    Theme="{StaticResource SubtleButton}">
+                                <PathIcon Classes="button-icon"
+                                          Data="{StaticResource DismissIcon}" />
+                            </Button>
+                        </Grid>
                         <TextBox Classes.error="{Binding Form.Errors[Name], Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
                                  Text="{Binding Form.Name}"
                                  PlaceholderText="Task name"
