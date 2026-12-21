@@ -78,8 +78,7 @@
     <Grid RowDefinitions="Auto,*"
           Margin="24"
           RowSpacing="16"
-          Container.Name="Page"
-          Container.Sizing="Width">
+          Container.Name="Page" Container.Sizing="Width">
 
         <!-- Header -->
         <Grid Grid.Row="0"
@@ -335,8 +334,7 @@
                             </Grid>
                             <Slider Value="{Binding Form.Estimate}"
                                     Minimum="0" Maximum="40"
-                                    IsSnapToTickEnabled="True"
-                                    TickFrequency="1" />
+                                    IsSnapToTickEnabled="True" TickFrequency="1" />
                         </StackPanel>
                         <StackPanel Spacing="4">
                             <TextBlock Classes="caption"

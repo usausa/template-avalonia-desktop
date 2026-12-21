@@ -28,8 +28,7 @@
     <!-- Content -->
     <ScrollViewer>
         <StackPanel Classes="page"
-                    Container.Name="Page"
-                    Container.Sizing="Width">
+                    Container.Name="Page" Container.Sizing="Width">
 
             <!-- Header -->
             <StackPanel Classes="page-header">
