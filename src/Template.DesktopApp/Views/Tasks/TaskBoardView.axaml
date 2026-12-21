@@ -53,7 +53,8 @@
     <Grid RowDefinitions="Auto,*"
           Margin="24"
           RowSpacing="16"
-          Container.Name="Page" Container.Sizing="Width">
+          Container.Name="Page"
+          Container.Sizing="Width">
 
         <!-- Header -->
         <Grid Grid.Row="0"
