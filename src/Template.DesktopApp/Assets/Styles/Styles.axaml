@@ -375,8 +375,8 @@
                         </Panel>
                     </Border>
                     <ItemsPresenter Name="PART_ItemsPresenter"
-                                    IsVisible="{TemplateBinding IsExpanded}"
-                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                    ItemsPanel="{TemplateBinding ItemsPanel}"
+                                    IsVisible="{TemplateBinding IsExpanded}" />
                 </StackPanel>
             </ControlTemplate>
         </Setter>

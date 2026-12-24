@@ -97,8 +97,8 @@
                           ColumnDefinitions="*,Auto"
                           ColumnSpacing="12">
                         <Slider Grid.Column="0"
-                                Value="{Binding Form.Estimate}"
                                 Minimum="0" Maximum="40"
+                                Value="{Binding Form.Estimate}"
                                 IsSnapToTickEnabled="True" TickFrequency="1" />
                         <TextBlock Grid.Column="1"
                                    VerticalAlignment="Center"

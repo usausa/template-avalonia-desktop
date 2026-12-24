@@ -145,8 +145,8 @@
                                                                    Text="{Binding DueDate, StringFormat='{}{0:MM/dd}'}" />
                                                     </Grid>
                                                     <ProgressBar MinWidth="0"
-                                                                 Value="{Binding Progress}"
-                                                                 Minimum="0" Maximum="100" />
+                                                                 Minimum="0" Maximum="100"
+                                                                 Value="{Binding Progress}" />
                                                 </StackPanel>
                                             </Border>
                                         </DataTemplate>
